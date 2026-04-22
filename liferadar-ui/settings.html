@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>LifeRadar · 设置</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1e40af 100%); min-height:100vh; font-family:-apple-system,'PingFang SC',sans-serif; }
+  body::before { content:''; position:fixed; top:-20%; left:-10%; width:600px; height:600px; background:radial-gradient(circle,rgba(96,165,250,0.3) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+  body::after { content:''; position:fixed; bottom:-20%; right:-10%; width:700px; height:700px; background:radial-gradient(circle,rgba(147,197,253,0.2) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+  .glass { background:rgba(255,255,255,0.08); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.15); box-shadow:0 8px 32px rgba(0,0,0,0.2); }
+  .glass-strong { background:rgba(255,255,255,0.12); backdrop-filter:blur(30px); border:1px solid rgba(255,255,255,0.2); }
+  .menu-item { transition:all 0.3s; cursor:pointer; }
+  .menu-item:hover { background:rgba(255,255,255,0.1); padding-left:1.25rem; }
+  .menu-item.active { background:linear-gradient(90deg,rgba(96,165,250,0.3),rgba(96,165,250,0.1)); border-left:3px solid #60a5fa; }
+  .btn-primary { background:linear-gradient(135deg,#3b82f6,#60a5fa); transition:all 0.3s; }
+  .btn-primary:hover { box-shadow:0 4px 20px rgba(96,165,250,0.5); }
+  .setting-section { transition:all 0.3s; }
+  
+  /* 开关 */
+  .toggle { position:relative; width:44px; height:24px; background:rgba(255,255,255,0.1); border-radius:12px; cursor:pointer; transition:all 0.3s; }
+  .toggle::after { content:''; position:absolute; width:20px; height:20px; background:white; border-radius:50%; top:2px; left:2px; transition:all 0.3s; }
+  .toggle.on { background:linear-gradient(135deg,#3b82f6,#60a5fa); }
+  .toggle.on::after { left:22px; }
+  
+  /* 颜色选择 */
+  .color-chip { width:40px; height:40px; border-radius:12px; cursor:pointer; transition:all 0.3s; border:3px solid transparent; }
+  .color-chip:hover { transform:scale(1.1); }
+  .color-chip.active { border-color:white; box-shadow:0 0 20px rgba(255,255,255,0.3); }
+
+  /* 权重滑块 */
+  input[type="range"] { -webkit-appearance:none; width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; outline:none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; background:linear-gradient(135deg,#3b82f6,#60a5fa); border-radius:50%; cursor:pointer; box-shadow:0 2px 10px rgba(96,165,250,0.5); }
+</style>
+</head>
+<body class="text-white">
+<div class="relative z-10 flex min-h-screen">
+  <aside class="w-64 glass-strong p-5 flex flex-col" style="border-right:1px solid rgba(255,255,255,0.1);">
+    <div class="flex items-center gap-3 mb-8 px-2">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-xl">🎯</div>
+      <div><h1 class="text-xl font-bold">LifeRadar</h1><p class="text-xs text-blue-200/70">个人综合管理</p></div>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📊</span><span class="text-sm">总览仪表盘</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>💪</span><span class="text-sm">身体健康</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>💰</span><span class="text-sm">经济管理</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🧠</span><span class="text-sm">心理情绪</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🔄</span><span class="text-sm">行为习惯</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📋</span><span class="text-sm">计划执行</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🏠</span><span class="text-sm">生活品质</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📚</span><span class="text-sm">思维认知</span></div>
+      <div class="pt-4 mt-4" style="border-top:1px solid rgba(255,255,255,0.1);">
+        <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🏆</span><span class="text-sm">徽章成就</span></div>
+        <div class="menu-item active flex items-center gap-3 px-4 py-3 rounded-lg"><span>⚙️</span><span class="text-sm font-medium">设置</span></div>
+      </div>
+    </nav>
+    <div class="glass rounded-xl p-3 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-bold">我</div>
+      <div><p class="text-sm font-medium">My Account</p><p class="text-xs text-blue-200/60">本地账号</p></div>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-8 overflow-y-auto">
+    <div class="mb-6">
+      <h2 class="text-3xl font-bold mb-1">⚙️ 设置</h2>
+      <p class="text-blue-200/70">个性化定制你的使用体验</p>
+    </div>
+
+    <div class="max-w-4xl space-y-6">
+
+      <!-- 账号管理 -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-5">👤 账号管理</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border-2 border-blue-400/40">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-bold">我</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2"><p class="font-medium">My Account</p><span class="text-xs px-2 py-0.5 bg-green-400/20 text-green-400 rounded-full">当前使用</span></div>
+              <p class="text-xs text-blue-200/60">本地账号 · 创建于 2024-10-01</p>
+            </div>
+            <button class="text-sm text-blue-300 hover:text-blue-100">修改密码</button>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center font-bold">副</div>
+            <div class="flex-1">
+              <p class="font-medium">副账号</p>
+              <p class="text-xs text-blue-200/60">本地账号 · 创建于 2024-12-01</p>
+            </div>
+            <button class="text-sm text-blue-300 hover:text-blue-100">切换</button>
+          </div>
+          <button class="w-full py-3 rounded-xl border border-dashed border-white/20 hover:bg-white/5 text-sm text-blue-200/70">
+            ➕ 新建账号
+          </button>
+        </div>
+      </div>
+
+      <!-- 主题颜色 -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-5">🎨 主题颜色</h3>
+        <p class="text-sm text-blue-200/70 mb-4">选择你喜欢的界面配色</p>
+        <div class="grid grid-cols-6 gap-3 mb-4">
+          <div class="color-chip active" style="background:linear-gradient(135deg,#3b82f6,#60a5fa);" title="深海蓝"></div>
+          <div class="color-chip" style="background:linear-gradient(135deg,#22c55e,#4ade80);" title="森林绿"></div>
+          <div class="color-chip" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);" title="梦幻紫"></div>
+          <div class="color-chip" style="background:linear-gradient(135deg,#f97316,#fb923c);" title="日落橙"></div>
+          <div class="color-chip" style="background:linear-gradient(135deg,#ec4899,#f472b6);" title="樱花粉"></div>
+          <div class="color-chip" style="background:linear-gradient(135deg,#1e293b,#334155);" title="极夜黑"></div>
+        </div>
+        <div class="flex items-center gap-3 mt-4 p-3 rounded-xl bg-white/5">
+          <span class="text-sm text-blue-200/80">自定义主色：</span>
+          <input type="color" value="#3b82f6" class="w-12 h-10 rounded-lg bg-transparent cursor-pointer">
+          <input type="text" value="#3b82f6" class="flex-1 bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-400/60">
+          <button class="btn-primary px-4 py-2 rounded-lg text-sm">应用</button>
+        </div>
+      </div>
+
+      <!-- 评分权重 -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-2">⚖️ 评分权重</h3>
+        <p class="text-sm text-blue-200/70 mb-5">根据个人侧重调整每个维度的权重（1-5）</p>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">💪 身体健康</span>
+              <span class="text-sm font-bold">1.5</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1.5">
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">💰 经济管理</span>
+              <span class="text-sm font-bold">1.0</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1">
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">🧠 心理情绪</span>
+              <span class="text-sm font-bold">1.2</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1.2">
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">🔄 行为习惯</span>
+              <span class="text-sm font-bold">1.0</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1">
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">📋 计划执行</span>
+              <span class="text-sm font-bold">1.0</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1">
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">🏠 生活品质</span>
+              <span class="text-sm font-bold">1.0</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1">
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm">📚 思维认知</span>
+              <span class="text-sm font-bold">1.3</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="1.3">
+          </div>
+        </div>
+        <button class="mt-4 text-xs text-blue-300 hover:text-blue-100">重置为默认权重</button>
+      </div>
+
+      <!-- 提醒通知 -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-5">🔔 提醒通知</h3>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">每日晚间记录提醒</p>
+              <p class="text-xs text-blue-200/60">每晚 22:00 提醒你记录今日状态</p>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">月末总结提醒</p>
+              <p class="text-xs text-blue-200/60">每月最后一天提醒做月度反思</p>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">超预算实时提醒</p>
+              <p class="text-xs text-blue-200/60">支出接近或超过预算时提醒</p>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">计划截止日提醒</p>
+              <p class="text-xs text-blue-200/60">任务截止前 24 小时提醒</p>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">生活清单到期提醒</p>
+              <p class="text-xs text-blue-200/60">整洁度清单项到期时提醒</p>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">心理量表测评提醒</p>
+              <p class="text-xs text-blue-200/60">每月提醒完成心理量表测评</p>
+            </div>
+            <div class="toggle"></div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+            <div>
+              <p class="font-medium text-sm">习惯打卡提醒</p>
+              <p class="text-xs text-blue-200/60">每个习惯按设定时间提醒</p>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据管理 -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-5">💾 数据管理</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button class="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 text-left">
+            <span class="text-2xl">📤</span>
+            <div>
+              <p class="font-medium text-sm">导出数据</p>
+              <p class="text-xs text-blue-200/60">JSON 全量备份</p>
+            </div>
+          </button>
+          <button class="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 text-left">
+            <span class="text-2xl">📥</span>
+            <div>
+              <p class="font-medium text-sm">导入数据</p>
+              <p class="text-xs text-blue-200/60">从备份文件恢复</p>
+            </div>
+          </button>
+          <button class="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 text-left">
+            <span class="text-2xl">📊</span>
+            <div>
+              <p class="font-medium text-sm">导出为 CSV</p>
+              <p class="text-xs text-blue-200/60">分模块导出</p>
+            </div>
+          </button>
+          <button class="flex items-center gap-3 p-4 rounded-xl bg-red-400/10 hover:bg-red-400/20 text-left border border-red-400/20">
+            <span class="text-2xl">🗑️</span>
+            <div>
+              <p class="font-medium text-sm text-red-300">清空所有数据</p>
+              <p class="text-xs text-red-300/70">此操作不可撤销</p>
+            </div>
+          </button>
+        </div>
+        <div class="mt-4 p-4 rounded-xl bg-blue-400/10 border border-blue-400/20 flex gap-3">
+          <span class="text-2xl">💡</span>
+          <div>
+            <p class="text-sm font-medium text-blue-200">数据存储说明</p>
+            <p class="text-xs text-blue-200/70 mt-1">你的所有数据都储存在本浏览器中（IndexedDB），不会上传到任何服务器。建议定期导出备份，以防清除浏览器数据或更换设备造成数据丢失。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 关于 -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-5">ℹ️ 关于</h3>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between p-3 rounded-xl bg-white/5">
+            <span class="text-blue-200/70">版本</span>
+            <span>v1.0.0</span>
+          </div>
+          <div class="flex justify-between p-3 rounded-xl bg-white/5">
+            <span class="text-blue-200/70">存储占用</span>
+            <span>2.4 MB / 500 MB</span>
+          </div>
+          <div class="flex justify-between p-3 rounded-xl bg-white/5 cursor-pointer hover:bg-white/10">
+            <span class="text-blue-200/70">使用教程</span>
+            <span class="text-blue-300">查看 →</span>
+          </div>
+          <div class="flex justify-between p-3 rounded-xl bg-white/5 cursor-pointer hover:bg-white/10">
+            <span class="text-blue-200/70">反馈建议</span>
+            <span class="text-blue-300">联系我 →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 退出 -->
+      <button class="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-sm text-blue-200">
+        🔒 锁定并退出
+      </button>
+    </div>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.toggle').forEach(t => {
+  t.addEventListener('click', () => t.classList.toggle('on'));
+});
+document.querySelectorAll('.color-chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.color-chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

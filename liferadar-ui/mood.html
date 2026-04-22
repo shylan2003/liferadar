@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>LifeRadar · 心理情绪</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  body { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1e40af 100%); min-height:100vh; font-family:-apple-system,'PingFang SC',sans-serif; }
+  body::before { content:''; position:fixed; top:-20%; left:-10%; width:600px; height:600px; background:radial-gradient(circle,rgba(96,165,250,0.3) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+  body::after { content:''; position:fixed; bottom:-20%; right:-10%; width:700px; height:700px; background:radial-gradient(circle,rgba(147,197,253,0.2) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+  .glass { background:rgba(255,255,255,0.08); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.15); box-shadow:0 8px 32px rgba(0,0,0,0.2); }
+  .glass-strong { background:rgba(255,255,255,0.12); backdrop-filter:blur(30px); border:1px solid rgba(255,255,255,0.2); }
+  .menu-item { transition:all 0.3s; cursor:pointer; }
+  .menu-item:hover { background:rgba(255,255,255,0.1); padding-left:1.25rem; }
+  .menu-item.active { background:linear-gradient(90deg,rgba(96,165,250,0.3),rgba(96,165,250,0.1)); border-left:3px solid #60a5fa; }
+  .btn-primary { background:linear-gradient(135deg,#3b82f6,#60a5fa); transition:all 0.3s; }
+  .btn-primary:hover { box-shadow:0 4px 20px rgba(96,165,250,0.5); }
+  .emoji-btn { transition:all 0.3s; cursor:pointer; }
+  .emoji-btn:hover { transform:scale(1.2); }
+  .emoji-btn.selected { transform:scale(1.3); filter:drop-shadow(0 0 10px rgba(96,165,250,0.6)); }
+  .tag-chip { background:rgba(255,255,255,0.08); transition:all 0.3s; cursor:pointer; }
+  .tag-chip:hover, .tag-chip.active { background:rgba(96,165,250,0.3); border-color:#60a5fa; }
+</style>
+</head>
+<body class="text-white">
+<div class="relative z-10 flex min-h-screen">
+  <aside class="w-64 glass-strong p-5 flex flex-col" style="border-right:1px solid rgba(255,255,255,0.1);">
+    <div class="flex items-center gap-3 mb-8 px-2">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-xl">🎯</div>
+      <div><h1 class="text-xl font-bold">LifeRadar</h1><p class="text-xs text-blue-200/70">个人综合管理</p></div>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📊</span><span class="text-sm">总览仪表盘</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>💪</span><span class="text-sm">身体健康</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>💰</span><span class="text-sm">经济管理</span></div>
+      <div class="menu-item active flex items-center gap-3 px-4 py-3 rounded-lg"><span>🧠</span><span class="text-sm font-medium">心理情绪</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🔄</span><span class="text-sm">行为习惯</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📋</span><span class="text-sm">计划执行</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🏠</span><span class="text-sm">生活品质</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📚</span><span class="text-sm">思维认知</span></div>
+      <div class="pt-4 mt-4" style="border-top:1px solid rgba(255,255,255,0.1);">
+        <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🏆</span><span class="text-sm">徽章成就</span></div>
+        <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>⚙️</span><span class="text-sm">设置</span></div>
+      </div>
+    </nav>
+    <div class="glass rounded-xl p-3 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-bold">我</div>
+      <div><p class="text-sm font-medium">My Account</p><p class="text-xs text-blue-200/60">本地账号</p></div>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-8 overflow-y-auto">
+    <div class="flex items-center justify-between mb-6">
+      <div><h2 class="text-3xl font-bold mb-1">🧠 心理情绪</h2><p class="text-blue-200/70">记录心情，关爱心理健康</p></div>
+      <button class="btn-primary px-5 py-2.5 rounded-xl text-sm font-medium">📋 开始心理测评</button>
+    </div>
+
+    <!-- 今日打卡 -->
+    <div class="glass rounded-2xl p-6 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold">✨ 今天感觉怎么样？</h3>
+        <span class="text-xs text-blue-200/60">2025-01-15 星期三</span>
+      </div>
+      <div class="flex items-center justify-around mb-6 py-4">
+        <div class="text-center emoji-btn"><div class="text-5xl mb-2">😭</div><p class="text-xs text-blue-200/70">1-2分</p></div>
+        <div class="text-center emoji-btn"><div class="text-5xl mb-2">😞</div><p class="text-xs text-blue-200/70">3-4分</p></div>
+        <div class="text-center emoji-btn"><div class="text-5xl mb-2">😐</div><p class="text-xs text-blue-200/70">5-6分</p></div>
+        <div class="text-center emoji-btn selected"><div class="text-5xl mb-2">🙂</div><p class="text-xs text-blue-100 font-medium">7-8分</p></div>
+        <div class="text-center emoji-btn"><div class="text-5xl mb-2">😄</div><p class="text-xs text-blue-200/70">9-10分</p></div>
+      </div>
+      <div class="mb-4">
+        <p class="text-sm text-blue-200/70 mb-2">影响因素（可多选）</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-chip active px-3 py-1 rounded-full text-xs border border-transparent">#工作</span>
+          <span class="tag-chip px-3 py-1 rounded-full text-xs border border-transparent">#人际</span>
+          <span class="tag-chip px-3 py-1 rounded-full text-xs border border-transparent">#睡眠</span>
+          <span class="tag-chip px-3 py-1 rounded-full text-xs border border-transparent">#家庭</span>
+          <span class="tag-chip px-3 py-1 rounded-full text-xs border border-transparent">#健康</span>
+          <span class="tag-chip active px-3 py-1 rounded-full text-xs border border-transparent">#运动</span>
+          <span class="tag-chip px-3 py-1 rounded-full text-xs border border-transparent">#天气</span>
+          <span class="tag-chip px-3 py-1 rounded-full text-xs border border-transparent">+ 添加</span>
+        </div>
+      </div>
+      <div>
+        <textarea rows="4" placeholder="今天发生了什么？有什么想法想记录下来..." class="w-full bg-white/5 border border-white/15 rounded-xl p-4 text-sm placeholder-white/40 focus:outline-none focus:border-blue-400/60">今天完成了一个重要项目，虽然过程有点累，但成就感满满。下班后还跑了半小时，心情很好。</textarea>
+      </div>
+      <div class="flex justify-end mt-4">
+        <button class="btn-primary px-6 py-2 rounded-xl text-sm font-medium">保存今日记录</button>
+      </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">当前得分</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">85</span><span class="text-sm text-blue-200/60 mb-1">/100</span></div>
+        <p class="text-xs text-green-400 mt-2">↑ 8 较上月</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1
+        <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">本月平均心情</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">7.6</span><span class="text-sm text-blue-200/60 mb-1">/10</span></div>
+        <p class="text-xs text-blue-200/50 mt-2">😊 整体良好</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">连续记录</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">23</span><span class="text-sm text-blue-200/60 mb-1">天</span></div>
+        <p class="text-xs text-blue-200/50 mt-2">🔥 继续保持</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">最新量表</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">低</span></div>
+        <p class="text-xs text-green-400 mt-2">PHQ-9: 4 分 正常</p>
+      </div>
+    </div>
+
+    <!-- 情绪趋势 -->
+    <div class="grid grid-cols-3 gap-6 mb-6">
+      <div class="col-span-2 glass rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">📊 情绪分数趋势</h3>
+          <div class="flex gap-1">
+            <button class="px-3 py-1 rounded-lg text-xs bg-white/10 text-blue-200/70">周</button>
+            <button class="px-3 py-1 rounded-lg text-xs" style="background:linear-gradient(135deg,#3b82f6,#60a5fa);">月</button>
+            <button class="px-3 py-1 rounded-lg text-xs bg-white/10 text-blue-200/70">年</button>
+          </div>
+        </div>
+        <div id="mood-chart" style="height:260px;"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-4">🏷️ 情绪标签</h3>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>#工作</span><span>18 次</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-blue-400 rounded-full" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>#睡眠</span><span>14 次</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-purple-400 rounded-full" style="width:70%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>#运动</span><span>12 次</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:60%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>#人际</span><span>8 次</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-pink-400 rounded-full" style="width:40%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>#家庭</span><span>5 次</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full"><div class="h-full bg-yellow-400 rounded-full" style="width:25%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 心理量表 & 最近日记 -->
+    <div class="grid grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-4">📋 心理量表</h3>
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-medium text-sm">PHQ-9 抑郁量表</span>
+              <span class="text-xs px-2 py-0.5 bg-green-400/20 text-green-400 rounded-full">正常</span>
+            </div>
+            <p class="text-xs text-blue-200/60 mb-2">最近测评：2025-01-01 · 得分 4</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-1.5 bg-white/10 rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:15%"></div></div>
+              <span class="text-xs">0-27</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-medium text-sm">GAD-7 焦虑量表</span>
+              <span class="text-xs px-2 py-0.5 bg-green-400/20 text-green-400 rounded-full">正常</span>
+            </div>
+            <p class="text-xs text-blue-200/60 mb-2">最近测评：2024-12-20 · 得分 3</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-1.5 bg-white/10 rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:14%"></div></div>
+              <span class="text-xs">0-21</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-medium text-sm">PSS-10 压力量表</span>
+              <span class="text-xs px-2 py-0.5 bg-yellow-400/20 text-yellow-400 rounded-full">建议测评</span>
+            </div>
+            <p class="text-xs text-blue-200/60">最近测评：已超过 30 天</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-2 glass rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">📖 最近日记</h3>
+          <button class="text-xs text-blue-300 hover:text-blue-100">查看全部</button>
+        </div>
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2"><span class="text-xl">🙂</span><span class="text-sm font-medium">7 分</span><span class="text-xs text-blue-200/60">· 今天</span></div>
+              <div class="flex gap-1"><span class="text-xs px-2 py-0.5 bg-blue-400/20 rounded">#工作</span><span class="text-xs px-2 py-0.5 bg-green-400/20 rounded">#运动</span></div>
+            </div>
+            <p class="text-sm text-blue-100/80">今天完成了一个重要项目，虽然过程有点累，但成就感满满。下班后还跑了半小时，心情很好。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2"><span class="text-xl">😄</span><span class="text-sm font-medium">9 分</span><span class="text-xs text-blue-200/60">· 昨天</span></div>
+              <div class="flex gap-1"><span class="text-xs px-2 py-0.5 bg-pink-400/20 rounded">#家庭</span></div>
+            </div>
+            <p class="text-sm text-blue-100/80">周末和家人一起吃饭，聊得很开心。感觉家人永远是最温暖的港湾。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2"><span class="text-xl">😐</span><span class="text-sm font-medium">5 分</span><span class="text-xs text-blue-200/60">· 3 天前</span></div>
+              <div class="flex gap-1"><span class="text-xs px-2 py-0.5 bg-purple-400/20 rounded">#睡眠</span></div>
+            </div>
+            <p class="text-sm text-blue-100/80">昨晚睡得不好，白天整个人都没精神，效率很低。要调整作息了。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const moodChart = echarts.init(document.getElementById('mood-chart'));
+moodChart.setOption({
+  tooltip:{trigger:'axis',backgroundColor:'rgba(30,41,91,0.9)',textStyle:{color:'#fff'}},
+  grid:{left:35,right:15,top:20,bottom:30},
+  xAxis:{type:'category',data:['1','3','5','7','9','11','13','15','17','19','21','23','25','27','29'],axisLine:{lineStyle:{color:'rgba(255,255,255,0.2)'}},axisLabel:{color:'rgba(255,255,255,0.6)'}},
+  yAxis:{type:'value',min:0,max:10,axisLine:{show:false},splitLine:{lineStyle:{color:'rgba(255,255,255,0.08)'}},axisLabel:{color:'rgba(255,255,255,0.6)'}},
+  series:[{data:[7,8,6,7,9,8,7,5,6,8,8,9,7,8,7],type:'bar',itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#60a5fa'},{offset:1,color:'#3b82f6'}]},borderRadius:[4,4,0,0]}}]
+});
+</script>
+</body>
+</html>

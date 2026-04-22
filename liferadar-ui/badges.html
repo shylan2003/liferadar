@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>LifeRadar · 徽章成就</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1e40af 100%); min-height:100vh; font-family:-apple-system,'PingFang SC',sans-serif; }
+  body::before { content:''; position:fixed; top:-20%; left:-10%; width:600px; height:600px; background:radial-gradient(circle,rgba(96,165,250,0.3) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+  body::after { content:''; position:fixed; bottom:-20%; right:-10%; width:700px; height:700px; background:radial-gradient(circle,rgba(147,197,253,0.2) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+  .glass { background:rgba(255,255,255,0.08); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.15); box-shadow:0 8px 32px rgba(0,0,0,0.2); }
+  .glass-strong { background:rgba(255,255,255,0.12); backdrop-filter:blur(30px); border:1px solid rgba(255,255,255,0.2); }
+  .menu-item { transition:all 0.3s; cursor:pointer; }
+  .menu-item:hover { background:rgba(255,255,255,0.1); padding-left:1.25rem; }
+  .menu-item.active { background:linear-gradient(90deg,rgba(96,165,250,0.3),rgba(96,165,250,0.1)); border-left:3px solid #60a5fa; }
+  .badge-unlocked { transition:all 0.3s; cursor:pointer; }
+  .badge-unlocked:hover { transform:translateY(-4px) scale(1.05); }
+  .badge-glow { filter:drop-shadow(0 0 15px rgba(96,165,250,0.6)); }
+  .badge-locked { filter:grayscale(1); opacity:0.4; }
+  .stamp {
+    width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:20px; font-weight:bold; transition:all 0.3s;
+  }
+  .stamp-active {
+    background:linear-gradient(135deg,#f87171,#ef4444);
+    color:white;
+    box-shadow:0 4px 15px rgba(248,113,113,0.4);
+    transform:rotate(-8deg);
+  }
+  .stamp-future { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.3); border:2px dashed rgba(255,255,255,0.15); }
+  .stamp-today { background:rgba(96,165,250,0.2); color:#60a5fa; border:2px solid #60a5fa; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(96,165,250,0.6);} 50%{box-shadow:0 0 0 10px rgba(96,165,250,0);} }
+</style>
+</head>
+<body class="text-white">
+<div class="relative z-10 flex min-h-screen">
+  <aside class="w-64 glass-strong p-5 flex flex-col" style="border-right:1px solid rgba(255,255,255,0.1);">
+    <div class="flex items-center gap-3 mb-8 px-2">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-xl">🎯</div>
+      <div><h1 class="text-xl font-bold">LifeRadar</h1><p class="text-xs text-blue-200/70">个人综合管理</p></div>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📊</span><span class="text-sm">总览仪表盘</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>💪</span><span class="text-sm">身体健康</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>💰</span><span class="text-sm">经济管理</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🧠</span><span class="text-sm">心理情绪</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🔄</span><span class="text-sm">行为习惯</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📋</span><span class="text-sm">计划执行</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>🏠</span><span class="text-sm">生活品质</span></div>
+      <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>📚</span><span class="text-sm">思维认知</span></div>
+      <div class="pt-4 mt-4" style="border-top:1px solid rgba(255,255,255,0.1);">
+        <div class="menu-item active flex items-center gap-3 px-4 py-3 rounded-lg"><span>🏆</span><span class="text-sm font-medium">徽章成就</span></div>
+        <div class="menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100/80"><span>⚙️</span><span class="text-sm">设置</span></div>
+      </div>
+    </nav>
+    <div class="glass rounded-xl p-3 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-bold">我</div>
+      <div><p class="text-sm font-medium">My Account</p><p class="text-xs text-blue-200/60">本地账号</p></div>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-8 overflow-y-auto">
+    <div class="mb-6">
+      <h2 class="text-3xl font-bold mb-1">🏆 徽章成就</h2>
+      <p class="text-blue-200/70">每一次坚持，都值得纪念</p>
+    </div>
+
+    <!-- 总览 -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">已获徽章</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">12</span><span class="text-sm text-blue-200/60 mb-1">/ 32</span></div>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">总签到</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">156</span><span class="text-sm text-blue-200/60 mb-1">天</span></div>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">当前连击</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">🔥 23</span><span class="text-sm text-blue-200/60 mb-1">天</span></div>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="text-sm text-blue-200/70 mb-1">最长连击</p>
+        <div class="flex items-end gap-1"><span class="text-3xl font-bold">45</span><span class="text-sm text-blue-200/60 mb-1">天</span></div>
+      </div>
+    </div>
+
+    <!-- 本月签到日历 -->
+    <div class="glass rounded-2xl p-6 mb-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-semibold">📅 2025 年 1 月签到</h3>
+        <div class="flex items-center gap-4 text-xs text-blue-200/70">
+          <span>本月 14 / 15 天</span>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-400"></div><span>已签到</span>
+            <div class="w-3 h-3 rounded-full bg-blue-400 ml-2"></div><span>今天</span>
+            <div class="w-3 h-3 rounded-full bg-white/10 ml-2"></div><span>待签到</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-7 gap-3 mb-2 text-center text-xs text-blue-200/60">
+        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+      </div>
+      <div class="grid grid-cols-7 gap-3">
+        <!-- 前置空白 -->
+        <div></div><div></div><div></div>
+        <!-- 1-15 已签到 -->
+        <div class="flex justify-center"><div class="stamp stamp-active">1</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">2</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">3</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">4</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">5</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">6</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">7</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">8</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">9</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">10</div></div>
+        <div class="flex justify-center"><div class="stamp" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.2);">11</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">12</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">13</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-active">14</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-today">15</div></div>
+        <!-- 未来 -->
+        <div class="flex justify-center"><div class="stamp stamp-future">16</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">17</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">18</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">19</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">20</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">21</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">22</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">23</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">24</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">25</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">26</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">27</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">28</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">29</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">30</div></div>
+        <div class="flex justify-center"><div class="stamp stamp-future">31</div></div>
+      </div>
+    </div>
+
+    <!-- 徽章分类 -->
+    <div class="glass rounded-2xl p-6 mb-6">
+      <h3 class="text-lg font-semibold mb-5">🔥 连击系列</h3>
+      <div class="grid grid-cols-4 gap-4">
+        <div class="badge-unlocked glass rounded-2xl p-5 text-center">
+          <div class="badge-glow text-6xl mb-3">🔥</div>
+          <p class="font-medium text-sm">初燃</p>
+          <p class="text-xs text-blue-200/60 mt-1">连续签到 7 天</p>
+          <p class="text-xs text-green-400 mt-2">✓ 已获得</p>
+        </div>
+        <div class="badge-unlocked glass rounded-2xl p-5 text-center">
+          <div class="badge-glow
+          <div class="badge-unlocked glass rounded-2xl p-5 text-center">
+          <div class="badge-glow text-6xl mb-3">🔥</div>
+          <p class="font-medium text-sm">渐燃</p>
+          <p class="text-xs text-blue-200/60 mt-1">连续签到 30 天</p>
+          <p class="text-xs text-green-400 mt-2">✓ 已获得</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-5 text-center">
+          <div class="text-6xl mb-3">🔥</div>
+          <p class="font-medium text-sm">炽燃</p>
+          <p class="text-xs text-blue-200/60 mt-1">连续签到 100 天</p>
+          <div class="h-1 bg-white/10 rounded-full mt-2"><div class="h-full bg-blue-400 rounded-full" style="width:23%"></div></div>
+          <p class="text-xs text-blue-200/60 mt-1">23 / 100</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-5 text-center">
+          <div class="text-6xl mb-3">🔥</div>
+          <p class="font-medium text-sm">永燃</p>
+          <p class="text-xs text-blue-200/60 mt-1">连续签到 365 天</p>
+          <div class="h-1 bg-white/10 rounded-full mt-2"><div class="h-full bg-blue-400 rounded-full" style="width:6%"></div></div>
+          <p class="text-xs text-blue-200/60 mt-1">23 / 365</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 总签到系列 -->
+    <div class="glass rounded-2xl p-6 mb-6">
+      <h3 class="text-lg font-semibold mb-5">📅 累计签到系列</h3>
+      <div class="grid grid-cols-4 gap-4">
+        <div class="badge-unlocked glass rounded-2xl p-5 text-center">
+          <div class="badge-glow text-6xl mb-3">🥉</div>
+          <p class="font-medium text-sm">青铜会员</p>
+          <p class="text-xs text-blue-200/60 mt-1">累计签到 30 天</p>
+          <p class="text-xs text-green-400 mt-2">✓ 已获得</p>
+        </div>
+        <div class="badge-unlocked glass rounded-2xl p-5 text-center">
+          <div class="badge-glow text-6xl mb-3">🥈</div>
+          <p class="font-medium text-sm">白银会员</p>
+          <p class="text-xs text-blue-200/60 mt-1">累计签到 100 天</p>
+          <p class="text-xs text-green-400 mt-2">✓ 已获得</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-5 text-center">
+          <div class="text-6xl mb-3">🥇</div>
+          <p class="font-medium text-sm">黄金会员</p>
+          <p class="text-xs text-blue-200/60 mt-1">累计签到 365 天</p>
+          <div class="h-1 bg-white/10 rounded-full mt-2"><div class="h-full bg-blue-400 rounded-full" style="width:43%"></div></div>
+          <p class="text-xs text-blue-200/60 mt-1">156 / 365</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-5 text-center">
+          <div class="text-6xl mb-3">💎</div>
+          <p class="font-medium text-sm">钻石会员</p>
+          <p class="text-xs text-blue-200/60 mt-1">累计签到 1000 天</p>
+          <div class="h-1 bg-white/10 rounded-full mt-2"><div class="h-full bg-blue-400 rounded-full" style="width:15%"></div></div>
+          <p class="text-xs text-blue-200/60 mt-1">156 / 1000</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 维度徽章 -->
+    <div class="glass rounded-2xl p-6 mb-6">
+      <h3 class="text-lg font-semibold mb-5">🎯 维度徽章</h3>
+      <div class="grid grid-cols-6 gap-4">
+        <div class="badge-unlocked glass rounded-2xl p-4 text-center">
+          <div class="badge-glow text-5xl mb-2">💰</div>
+          <p class="font-medium text-xs">理财新星</p>
+          <p class="text-xs text-blue-200/60 mt-1">3月不超预算</p>
+        </div>
+        <div class="badge-unlocked glass rounded-2xl p-4 text-center">
+          <div class="badge-glow text-5xl mb-2">📖</div>
+          <p class="font-medium text-xs">阅读达人</p>
+          <p class="text-xs text-blue-200/60 mt-1">读完 5 本书</p>
+        </div>
+        <div class="badge-unlocked glass rounded-2xl p-4 text-center">
+          <div class="badge-glow text-5xl mb-2">🧘</div>
+          <p class="font-medium text-xs">心情周优</p>
+          <p class="text-xs text-blue-200/60 mt-1">一周≥8分</p>
+        </div>
+        <div class="badge-unlocked glass rounded-2xl p-4 text-center">
+          <div class="badge-glow text-5xl mb-2">🌅</div>
+          <p class="font-medium text-xs">早起之王</p>
+          <p class="text-xs text-blue-200/60 mt-1">早起 30 天</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">🏃</div>
+          <p class="font-medium text-xs">运动健将</p>
+          <p class="text-xs text-blue-200/60 mt-1">月运动20天</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">🏠</div>
+          <p class="font-medium text-xs">生活大师</p>
+          <p class="text-xs text-blue-200/60 mt-1">清单全打卡</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">✅</div>
+          <p class="font-medium text-xs">执行力王</p>
+          <p class="text-xs text-blue-200/60 mt-1">月计划100%</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">🎯</div>
+          <p class="font-medium text-xs">全维均衡</p>
+          <p class="text-xs text-blue-200/60 mt-1">七维≥80分</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">📚</div>
+          <p class="font-medium text-xs">年度学霸</p>
+          <p class="text-xs text-blue-200/60 mt-1">年读30本</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">💪</div>
+          <p class="font-medium text-xs">健康卫士</p>
+          <p class="text-xs text-blue-200/60 mt-1">体检全绿</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">🌟</div>
+          <p class="font-medium text-xs">满月成就</p>
+          <p class="text-xs text-blue-200/60 mt-1">整月签到</p>
+        </div>
+        <div class="badge-locked glass rounded-2xl p-4 text-center">
+          <div class="text-5xl mb-2">👑</div>
+          <p class="font-medium text-xs">生活之王</p>
+          <p class="text-xs text-blue-200/60 mt-1">年综合≥90</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最近获得 -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-lg font-semibold mb-4">⏰ 最近获得</h3>
+      <div class="space-y-3">
+        <div class="flex items-center gap-4 p-3 rounded-xl bg-white/5">
+          <div class="badge-glow text-4xl">🔥</div>
+          <div class="flex-1">
+            <p class="font-medium">渐燃</p>
+            <p class="text-xs text-blue-200/60">连续签到 30 天</p>
+          </div>
+          <span class="text-xs text-blue-200/50">2025-01-10</span>
+        </div>
+        <div class="flex items-center gap-4 p-3 rounded-xl bg-white/5">
+          <div class="badge-glow text-4xl">📖</div>
+          <div class="flex-1">
+            <p class="font-medium">阅读达人</p>
+            <p class="text-xs text-blue-200/60">读完 5 本书</p>
+          </div>
+          <span class="text-xs text-blue-200/50">2025-01-05</span>
+        </div>
+        <div class="flex items-center gap-4 p-3 rounded-xl bg-white/5">
+          <div class="badge-glow text-4xl">🧘</div>
+          <div class="flex-1">
+            <p class="font-medium">心情周优</p>
+            <p class="text-xs text-blue-200/60">连续一周心情 ≥ 8 分</p>
+          </div>
+          <span class="text-xs text-blue-200/50">2024-12-28</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

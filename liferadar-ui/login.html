@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>LifeRadar · 登录</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    overflow: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; top: -20%; left: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(96,165,250,0.3) 0%, transparent 70%);
+    border-radius: 50%; animation: float 8s ease-in-out infinite;
+  }
+  body::after {
+    content: ''; position: fixed; bottom: -20%; right: -10%;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(147,197,253,0.2) 0%, transparent 70%);
+    border-radius: 50%; animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(30px,-30px); }
+  }
+  .glass {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .input-glass {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s;
+  }
+  .input-glass:focus {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(96,165,250,0.6);
+    box-shadow: 0 0 20px rgba(96,165,250,0.2);
+    outline: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg,#3b82f6,#60a5fa);
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 30px rgba(96,165,250,0.5);
+    transform: translateY(-2px);
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeInUp 0.8s ease forwards; }
+</style>
+</head>
+<body class="text-white flex items-center justify-center">
+
+<div class="relative z-10 w-full max-w-md px-6 fade-in">
+  <!-- Logo -->
+  <div class="text-center mb-8">
+    <div class="inline-flex w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-400 to-blue-600 items-center justify-center text-4xl mb-4 shadow-2xl">
+      🎯
+    </div>
+    <h1 class="text-4xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">LifeRadar</h1>
+    <p class="text-blue-200/70 mt-2">让生活可记录、可量化、可优化</p>
+  </div>
+
+  <!-- 登录卡 -->
+  <div class="glass rounded-3xl p-8">
+    <h2 class="text-xl font-semibold mb-6 text-center">欢迎回来</h2>
+
+    <div class="space-y-4">
+      <div>
+        <label class="text-sm text-blue-200/80 mb-2 block">账号</label>
+        <input type="text" placeholder="输入账号" value="我的账号"
+          class="input-glass w-full px-4 py-3 rounded-xl text-white placeholder-white/40">
+      </div>
+
+      <div>
+        <label class="text-sm text-blue-200/80 mb-2 block">密码</label>
+        <input type="password" placeholder="输入密码"
+          class="input-glass w-full px-4 py-3 rounded-xl text-white placeholder-white/40">
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" class="accent-blue-400">
+          <span class="text-blue-200/80">记住我</span>
+        </label>
+        <a class="text-blue-300 hover:text-blue-100 cursor-pointer">忘记密码？</a>
+      </div>
+
+      <button class="btn-primary w-full py-3 rounded-xl font-medium mt-2">
+        解锁进入
+      </button>
+
+      <div class="relative py-2">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-white/10"></div>
+        </div>
+        <div class="relative flex justify-center text-xs">
+          <span class="px-3 bg-transparent text-blue-200/50">或</span>
+        </div>
+      </div>
+
+      <button class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/5 transition font-medium">
+        ➕ 创建新账号
+      </button>
+    </div>
+
+    <p class="text-center text-xs text-blue-200/50 mt-6">
+      🔒 数据存储在本地，安全可靠
+    </p>
+  </div>
+
+  <!-- 账号切换 -->
+  <div class="text-center mt-6 text-sm text-blue-200/60">
+    已有 2 个账号 · <a class="text-blue-300 hover:text-blue-100 cursor-pointer">切换账号</a>
+  </div>
+</div>
+
+</body>
+</html>
