@@ -3,9 +3,9 @@ import * as echarts from 'echarts'
 import { useUserStore } from '../stores/userStore'
 import {
   getMoodEntries, getTodayMood, saveMoodEntry, deleteMoodEntry,
-  getMonthMoodStats, getPsychTests, getLatestPsychTest, savePsychTest,
+  getMonthMoodStats, getLatestPsychTest, savePsychTest,
   PHQ9_QUESTIONS, GAD7_QUESTIONS, PSS10_QUESTIONS,
-  PSYCH_OPTIONS, PSS_OPTIONS, getPsychLevel, getPsychLevelColor,
+  PSYCH_OPTIONS, PSS_OPTIONS, getPsychLevelColor,
 } from '../db/moodDB'
 import type { MoodEntry, PsychTest } from '../types'
 import dayjs from 'dayjs'

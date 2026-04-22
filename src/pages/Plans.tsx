@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import * as echarts from 'echarts'
 import { useUserStore } from '../stores/userStore'
 import {
-  getPlans, getWeekPlans, addPlan, updatePlan,
+  getPlans, getWeekPlans, addPlan,
   completePlan, abandonPlan, postponePlan, deletePlan,
   updatePriorities, getWeekCompletionRate, getOverduePlans,
   getMonthPlanStats,
@@ -213,7 +213,6 @@ export default function Plans() {
   }
 
   const pendingWeekPlans = plans.filter(p => p.status === 'pending')
-  const doneWeekPlans = plans.filter(p => p.status === 'done')
 
   return (
     <div className="p-8">
